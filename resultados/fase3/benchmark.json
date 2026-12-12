@@ -1,0 +1,202 @@
+[
+  {
+    "modelo": 2,
+    "algoritmo": "cgnr",
+    "implementacao": "JavaScript (Node.js)",
+    "carga_modelo_ms": 115.8,
+    "memoria_H_MiB": 145.9,
+    "tempo_total_s": 4.88,
+    "reconstrucao_media_ms": 313.0,
+    "reconstrucao_desvio_ms": 26.4,
+    "iteracoes": [
+      10
+    ],
+    "cpu_medio_pct": 100.0,
+    "rss_pico_MiB": 221.0
+  },
+  {
+    "modelo": 2,
+    "algoritmo": "cgnr",
+    "implementacao": "C++ 1 thread",
+    "carga_modelo_ms": 94.8,
+    "memoria_H_MiB": 146.0,
+    "tempo_total_s": 2.32,
+    "reconstrucao_media_ms": 146.0,
+    "reconstrucao_desvio_ms": 6.7,
+    "iteracoes": [
+      10
+    ],
+    "cpu_medio_pct": 97.0,
+    "rss_pico_MiB": 153.0
+  },
+  {
+    "modelo": 2,
+    "algoritmo": "cgnr",
+    "implementacao": "C++ 8 threads",
+    "carga_modelo_ms": 75.7,
+    "memoria_H_MiB": 146.0,
+    "tempo_total_s": 1.61,
+    "reconstrucao_media_ms": 99.4,
+    "reconstrucao_desvio_ms": 9.8,
+    "iteracoes": [
+      10
+    ],
+    "cpu_medio_pct": 688.0,
+    "rss_pico_MiB": 153.0
+  },
+  {
+    "modelo": 2,
+    "algoritmo": "cgnr",
+    "diferenca_relativa_js_cpp": 8.600238644606639e-16
+  },
+  {
+    "modelo": 2,
+    "algoritmo": "cgne",
+    "implementacao": "JavaScript (Node.js)",
+    "carga_modelo_ms": 108.2,
+    "memoria_H_MiB": 145.9,
+    "tempo_total_s": 5.09,
+    "reconstrucao_media_ms": 325.4,
+    "reconstrucao_desvio_ms": 33.3,
+    "iteracoes": [
+      10
+    ],
+    "cpu_medio_pct": 100.0,
+    "rss_pico_MiB": 263.0
+  },
+  {
+    "modelo": 2,
+    "algoritmo": "cgne",
+    "implementacao": "C++ 1 thread",
+    "carga_modelo_ms": 78.0,
+    "memoria_H_MiB": 146.0,
+    "tempo_total_s": 2.32,
+    "reconstrucao_media_ms": 145.2,
+    "reconstrucao_desvio_ms": 7.9,
+    "iteracoes": [
+      10
+    ],
+    "cpu_medio_pct": 97.0,
+    "rss_pico_MiB": 153.0
+  },
+  {
+    "modelo": 2,
+    "algoritmo": "cgne",
+    "implementacao": "C++ 8 threads",
+    "carga_modelo_ms": 71.0,
+    "memoria_H_MiB": 146.0,
+    "tempo_total_s": 1.62,
+    "reconstrucao_media_ms": 100.5,
+    "reconstrucao_desvio_ms": 9.8,
+    "iteracoes": [
+      10
+    ],
+    "cpu_medio_pct": 689.0,
+    "rss_pico_MiB": 153.0
+  },
+  {
+    "modelo": 2,
+    "algoritmo": "cgne",
+    "diferenca_relativa_js_cpp": 2.347392340774541e-14
+  },
+  {
+    "modelo": 1,
+    "algoritmo": "cgnr",
+    "implementacao": "JavaScript (Node.js)",
+    "carga_modelo_ms": 529.6,
+    "memoria_H_MiB": 632.8,
+    "tempo_total_s": 20.27,
+    "reconstrucao_media_ms": 1308.8,
+    "reconstrucao_desvio_ms": 43.5,
+    "iteracoes": [
+      10
+    ],
+    "cpu_medio_pct": 100.0,
+    "rss_pico_MiB": 1024.0
+  },
+  {
+    "modelo": 1,
+    "algoritmo": "cgnr",
+    "implementacao": "C++ 1 thread",
+    "carga_modelo_ms": 320.7,
+    "memoria_H_MiB": 633.0,
+    "tempo_total_s": 10.12,
+    "reconstrucao_media_ms": 649.0,
+    "reconstrucao_desvio_ms": 39.3,
+    "iteracoes": [
+      10
+    ],
+    "cpu_medio_pct": 99.0,
+    "rss_pico_MiB": 641.0
+  },
+  {
+    "modelo": 1,
+    "algoritmo": "cgnr",
+    "implementacao": "C++ 8 threads",
+    "carga_modelo_ms": 294.4,
+    "memoria_H_MiB": 633.0,
+    "tempo_total_s": 6.76,
+    "reconstrucao_media_ms": 428.8,
+    "reconstrucao_desvio_ms": 59.5,
+    "iteracoes": [
+      10
+    ],
+    "cpu_medio_pct": 706.0,
+    "rss_pico_MiB": 641.0
+  },
+  {
+    "modelo": 1,
+    "algoritmo": "cgnr",
+    "diferenca_relativa_js_cpp": 1.2015824780415322e-14
+  },
+  {
+    "modelo": 1,
+    "algoritmo": "cgne",
+    "implementacao": "JavaScript (Node.js)",
+    "carga_modelo_ms": 445.3,
+    "memoria_H_MiB": 632.8,
+    "tempo_total_s": 21.98,
+    "reconstrucao_media_ms": 1430.0,
+    "reconstrucao_desvio_ms": 109.3,
+    "iteracoes": [
+      10
+    ],
+    "cpu_medio_pct": 100.0,
+    "rss_pico_MiB": 1024.0
+  },
+  {
+    "modelo": 1,
+    "algoritmo": "cgne",
+    "implementacao": "C++ 1 thread",
+    "carga_modelo_ms": 309.5,
+    "memoria_H_MiB": 633.0,
+    "tempo_total_s": 9.8,
+    "reconstrucao_media_ms": 628.4,
+    "reconstrucao_desvio_ms": 13.6,
+    "iteracoes": [
+      10
+    ],
+    "cpu_medio_pct": 99.0,
+    "rss_pico_MiB": 641.0
+  },
+  {
+    "modelo": 1,
+    "algoritmo": "cgne",
+    "implementacao": "C++ 8 threads",
+    "carga_modelo_ms": 309.3,
+    "memoria_H_MiB": 633.0,
+    "tempo_total_s": 6.22,
+    "reconstrucao_media_ms": 389.3,
+    "reconstrucao_desvio_ms": 17.7,
+    "iteracoes": [
+      10
+    ],
+    "cpu_medio_pct": 716.0,
+    "rss_pico_MiB": 641.0
+  },
+  {
+    "modelo": 1,
+    "algoritmo": "cgne",
+    "diferenca_relativa_js_cpp": 2.7839367755592523e-13
+  }
+]

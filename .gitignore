@@ -1,0 +1,14 @@
+# dados do Moodle e binários gerados (3,3 GB, regeneráveis — ver README)
+Dados/
+
+# ambiente e compilação
+.venv/
+cpp/build/
+__pycache__/
+*.pyc
+
+# material da disciplina (slides do professor)
+*.pdf
+
+# saídas intermediárias grandes da fase 3 (imagens f em binário; os PNGs ficam)
+resultados/fase3/*.f64

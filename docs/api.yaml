@@ -1,0 +1,147 @@
+openapi: 3.0.3
+info:
+  title: Serviço de reconstrução de imagens de ultrassom
+  version: 1.0.0
+  description: |
+    Contrato único implementado pelos dois servidores:
+      - JavaScript (js/servidor.js, Node.js), porta padrão 8001
+      - C++ (cpp/servidor.cpp), porta padrão 8002
+
+    Interação assíncrona (docs/DECISOES.md, D12): o cliente submete o sinal, recebe um id
+    e consulta o estado até a reconstrução terminar. O servidor não guarda estado de sessão
+    entre chamadas (REST).
+servers:
+  - url: http://localhost:8001
+    description: servidor JavaScript
+  - url: http://localhost:8002
+    description: servidor C++
+
+paths:
+  /reconstrucoes:
+    post:
+      summary: Submete um sinal para reconstrução
+      parameters:
+        - {name: cliente, in: query, required: true, schema: {type: string}, description: Identificação do cliente}
+        - {name: sinal, in: query, required: true, schema: {type: string}, description: Identificação do sinal}
+        - {name: modelo, in: query, required: true, schema: {type: integer, enum: [1, 2]}, description: "1 = 60×60 (H 50816×3600), 2 = 30×30 (H 27904×900)"}
+        - {name: algoritmo, in: query, required: false, schema: {type: string, enum: [cgnr, cgne], default: cgnr}}
+      requestBody:
+        required: true
+        description: Sinal g já com ganho aplicado, float64 little-endian (50816 valores no modelo 1, 27904 no modelo 2).
+        content:
+          application/octet-stream:
+            schema: {type: string, format: binary}
+      responses:
+        "202":
+          description: Aceito e colocado na fila
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: {type: integer}
+                  estado: {type: string, enum: [na_fila]}
+        "400": {$ref: "#/components/responses/Erro"}
+        "503":
+          description: |
+            Servidor saturado (controle de admissão, docs/DECISOES.md D19–D21): a espera estimada passaria
+            da latência-alvo, a fila atingiu o limite ou a memória passou do teto. O cliente deve tentar de
+            novo após Retry-After segundos, estimado pelo servidor.
+          headers:
+            Retry-After: {schema: {type: integer}}
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  erro: {type: string}
+                  retry_after_s: {type: integer}
+
+  /reconstrucoes/{id}:
+    get:
+      summary: Estado e metadados de uma reconstrução
+      parameters: [{$ref: "#/components/parameters/Id"}]
+      responses:
+        "200":
+          description: Metadados
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Reconstrucao"}
+        "404": {$ref: "#/components/responses/Erro"}
+
+  /reconstrucoes/{id}/imagem:
+    get:
+      summary: Imagem reconstruída
+      description: Vetor f com lado×lado float64 little-endian, em ordem de coluna.
+      parameters: [{$ref: "#/components/parameters/Id"}]
+      responses:
+        "200":
+          description: Imagem
+          content:
+            application/octet-stream:
+              schema: {type: string, format: binary}
+        "404": {$ref: "#/components/responses/Erro"}
+        "409": {$ref: "#/components/responses/Erro"}
+
+  /status:
+    get:
+      summary: Canal de controle — ocupação do servidor
+      responses:
+        "200":
+          description: Estado do servidor
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  servidor: {type: string, enum: [js, cpp]}
+                  workers: {type: integer}
+                  politica: {type: string, enum: [fifo, sjf]}
+                  latencia_alvo: {type: number, description: s; 0 = admissão desligada}
+                  fila_max: {type: integer, description: 0 = sem limite}
+                  memoria_max: {type: number, description: MiB; 0 = sem limite}
+                  memoria_mib: {type: number, description: RSS atual do processo}
+                  custo_estimado_s:
+                    type: object
+                    description: custo médio aprendido por modelo ("1", "2")
+                    additionalProperties: {type: number}
+                  fila: {type: integer, description: tarefas esperando um worker}
+                  executando: {type: integer}
+                  concluidas: {type: integer}
+                  recebidas: {type: integer}
+                  rejeitadas: {type: integer, description: submissões recusadas com 503}
+
+components:
+  parameters:
+    Id: {name: id, in: path, required: true, schema: {type: integer}}
+  responses:
+    Erro:
+      description: Erro
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              detail: {type: string}
+  schemas:
+    Reconstrucao:
+      type: object
+      properties:
+        id: {type: integer}
+        cliente: {type: string}
+        sinal: {type: string}
+        modelo: {type: integer}
+        algoritmo: {type: string}
+        estado: {type: string, enum: [na_fila, executando, concluida]}
+        lado: {type: integer, description: a imagem tem lado×lado pixels}
+        recebido_em: {type: string, format: date-time}
+        inicio: {type: string, format: date-time, nullable: true, description: início da reconstrução}
+        fim: {type: string, format: date-time, nullable: true, description: término da reconstrução}
+        iteracoes: {type: integer, nullable: true}
+        erro_final: {type: number, nullable: true, description: último ε}
+        duracao_ms: {type: number, nullable: true}
+        proxima_consulta_s:
+          type: number
+          description: |
+            Quando vale consultar de novo (s), estimado pelo servidor a partir da fila à frente e do custo
+            aprendido por modelo; 0 quando concluída (D18).
